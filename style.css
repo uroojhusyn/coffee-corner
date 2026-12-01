@@ -1,0 +1,384 @@
+/* ==================== GOOGLE FONTS IMPORT ==================== */
+/* Headings ke liye Playfair Display aur normal text ke liye Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap');
+
+/* ==================== COLOR VARIABLES & RESET ==================== */
+:root {
+    --dark-brown: #3E2723;
+    --cream: #FFF8F0;
+    --caramel: #C8814B;
+    --soft-beige: #F5EAE0;
+    --text-dark: #2C1E18;
+    --white: #FFFFFF;
+}
+
+/* Tamam elements ka margin/padding reset aur box-sizing set karna */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling jab navbar links par click ho */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Poore page ka base font aur background color */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* Tamam headings par Playfair Display font */
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-brown);
+}
+
+/* Har section ke liye common spacing aur fixed navbar se bachao */
+section {
+    padding: 80px 20px;
+    scroll-margin-top: 70px;
+}
+
+/* Section headings ka style */
+section h2 {
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+/* Heading ke neeche chhoti caramel line */
+section h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--caramel);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* ==================== NAVBAR SECTION ==================== */
+/* Navbar ko screen ke upar fixed rakhna */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--dark-brown);
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.navbar {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo ka style aur coffee emoji */
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--cream);
+    text-decoration: none;
+}
+
+.logo::before {
+    content: "☕ ";
+}
+
+/* Navbar links ki list */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* Link par mouse le jane par caramel color */
+.nav-links a:hover {
+    color: var(--caramel);
+}
+
+/* Mobile menu button (desktop par chhupa rahega) */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* ==================== HERO SECTION ==================== */
+/* Full screen warm coffee gradient background */
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2A1810 0%, #3E2723 50%, #C8814B 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+    padding: 100px 20px 60px;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+/* Hero emoji decoration */
+.hero-content::before {
+    content: "☕";
+    display: block;
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+/* Hero ka bara white heading */
+.hero h1 {
+    font-size: 3.8rem;
+    color: var(--white);
+    margin-bottom: 15px;
+}
+
+/* Hero tagline */
+.hero p {
+    font-size: 1.2rem;
+    color: var(--cream);
+    margin-bottom: 30px;
+}
+
+/* Reusable button style (Hero aur Contact form ke liye) */
+.btn {
+    display: inline-block;
+    background-color: var(--caramel);
+    color: var(--white);
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #b06d3b;
+    transform: translateY(-2px);
+}
+
+/* ==================== MENU SECTION ==================== */
+.menu {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Desktop par 3 columns ka grid layout */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Har menu card ka rounded corner aur halka shadow */
+.menu-card {
+    background-color: var(--white);
+    padding: 28px 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(62, 39, 35, 0.08);
+    border-top: 4px solid var(--caramel);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Hover par card thora upar uthega */
+.menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(62, 39, 35, 0.15);
+}
+
+.menu-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.menu-card h3::before {
+    content: "☕ ";
+    font-size: 1.1rem;
+}
+
+.menu-card p {
+    font-size: 0.95rem;
+    color: #5D4037;
+    margin-bottom: 18px;
+}
+
+/* Price tag ka caramel highlight */
+.price {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--caramel);
+}
+
+/* ==================== ABOUT SECTION ==================== */
+.about {
+    background-color: var(--soft-beige);
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    color: var(--text-dark);
+}
+
+/* ==================== CONTACT SECTION ==================== */
+.contact {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Info aur form ko side-by-side dikhana */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-info {
+    background-color: var(--soft-beige);
+    padding: 30px;
+    border-radius: 14px;
+}
+
+.contact-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.contact-info p {
+    margin-bottom: 12px;
+}
+
+/* Contact form styling */
+.contact-form {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(62, 39, 35, 0.08);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--dark-brown);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #D7CCC8;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    background-color: var(--cream);
+    color: var(--text-dark);
+}
+
+/* Input par click karne par caramel border */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--caramel);
+}
+
+/* ==================== FOOTER SECTION ==================== */
+.footer {
+    background-color: var(--dark-brown);
+    color: var(--cream);
+    text-align: center;
+    padding: 22px 20px;
+    font-size: 0.95rem;
+}
+
+/* ==================== RESPONSIVE DESIGN (MOBILE) ==================== */
+/* Tablet aur chhoti screens ke liye */
+@media (max-width: 900px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Phone screens ke liye (1 column layout) */
+@media (max-width: 650px) {
+    /* Mobile menu button dikhana */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Mobile par nav links ko dropdown style me rakhna */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--dark-brown);
+        padding: 15px 20px;
+        gap: 15px;
+        border-top: 1px solid rgba(255, 248, 240, 0.15);
+    }
+
+    /* Jab JavaScript se 'active' class lagegi to menu khulega */
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero h1 {
+        font-size: 2.6rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    /* Phone par menu cards 1 column me */
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Phone par contact info aur form bhi 1 column me */
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}

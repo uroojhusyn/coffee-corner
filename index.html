@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Corner</title>
+    <!-- CSS file ko HTML se link kiya gaya hai -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== NAVBAR SECTION ==================== -->
+    <header>
+        <nav class="navbar">
+            <!-- Brand ka naam / Logo -->
+            <a href="#home" class="logo">Coffee Corner</a>
+
+            <!-- Mobile screen ke liye menu button -->
+            <button class="menu-toggle" id="menu-toggle" aria-label="Menu kholein">☰</button>
+
+            <!-- Navigation links -->
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <!-- Sabse bara heading -->
+                <h1>Coffee Corner</h1>
+                <!-- Ek line ka tagline -->
+                <p>Har ghoont mein taaza roast ki khushboo aur sukoon.</p>
+                <!-- Menu section par le jane wala button -->
+                <a href="#menu" class="btn">Menu Dekhein</a>
+            </div>
+        </section>
+
+        <!-- ==================== MENU SECTION ==================== -->
+        <section id="menu" class="menu">
+            <h2>Hamara Menu</h2>
+            <div class="menu-grid">
+
+                <!-- Item 1: Espresso -->
+                <article class="menu-card">
+                    <h3>Espresso</h3>
+                    <p>Pure aur strong roasted coffee ka classic shot.</p>
+                    <span class="price">Rs. 350</span>
+                </article>
+
+                <!-- Item 2: Cappuccino -->
+                <article class="menu-card">
+                    <h3>Cappuccino</h3>
+                    <p>Espresso ke saath garam doodh aur creamy foam.</p>
+                    <span class="price">Rs. 480</span>
+                </article>
+
+                <!-- Item 3: Latte -->
+                <article class="menu-card">
+                    <h3>Latte</h3>
+                    <p>Smooth steamed milk aur halka coffee flavor.</p>
+                    <span class="price">Rs. 500</span>
+                </article>
+
+                <!-- Item 4: Mocha -->
+                <article class="menu-card">
+                    <h3>Mocha</h3>
+                    <p>Rich chocolate aur fresh espresso ka lazeez blend.</p>
+                    <span class="price">Rs. 550</span>
+                </article>
+
+                <!-- Item 5: Cold Coffee -->
+                <article class="menu-card">
+                    <h3>Cold Coffee</h3>
+                    <p>Thandi aur creamy iced coffee garmi ke liye best.</p>
+                    <span class="price">Rs. 520</span>
+                </article>
+
+                <!-- Item 6: Brownie -->
+                <article class="menu-card">
+                    <h3>Brownie</h3>
+                    <p>Garam aur fudgy chocolate brownie coffee ke saath.</p>
+                    <span class="price">Rs. 400</span>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT SECTION ==================== -->
+        <section id="about" class="about">
+            <h2>Hamare Baare Mein</h2>
+            <p>
+                Coffee Corner ek cozy aur warm cafe hai jahan hum rozana taaza roasted 100% Arabica beans se coffee banate hain.
+                Chahe aap doston ke saath gap-shap karne aayein ya sukoon se kaam karna chahein, yahan ka mahaul aur har cup aapko ghar jaisa ehsaas dega.
+            </p>
+        </section>
+
+        <!-- ==================== CONTACT SECTION ==================== -->
+        <section id="contact" class="contact">
+            <h2>Raabta Karein</h2>
+
+            <div class="contact-container">
+                <!-- Shop ki maloomat: address, phone aur timing -->
+                <div class="contact-info">
+                    <h3>Coffee Corner Cafe</h3>
+                    <p><strong>Address:</strong> Shop #12, Main Boulevard, Gulberg, Lahore</p>
+                    <p><strong>Phone:</strong> +92 300 1234567</p>
+                    <p><strong>Timing:</strong> Rozana Subah 9:00 AM se Raat 11:00 PM tak</p>
+                </div>
+
+                <!-- Simple message bhejne ka form -->
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Naam:</label>
+                        <input type="text" id="name" name="name" placeholder="Apna naam likhein" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" placeholder="Apna email likhein" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Apna paigham yahan likhein" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Message Bhejein</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER SECTION ==================== -->
+    <footer class="footer">
+        <p>&copy; 2026 Coffee Corner. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript file ko HTML se link kiya gaya hai -->
+    <script src="script.js"></script>
+</body>
+</html>
