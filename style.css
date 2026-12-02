@@ -127,10 +127,11 @@ header {
 }
 
 /* ==================== HERO SECTION ==================== */
-/* Full screen warm coffee gradient background */
+/* Full screen coffee background image aur warm dark overlay */
 .hero {
     min-height: 100vh;
-    background: linear-gradient(135deg, #2A1810 0%, #3E2723 50%, #C8814B 100%);
+    background: linear-gradient(rgba(42, 24, 16, 0.72), rgba(62, 39, 35, 0.72)),
+                url('images/hero-coffee.jpg') center/cover no-repeat;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -216,6 +217,16 @@ header {
 .menu-card:hover {
     transform: translateY(-6px);
     box-shadow: 0 10px 25px rgba(62, 39, 35, 0.15);
+}
+
+/* Menu card ki picture ka style */
+.menu-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    display: block;
 }
 
 .menu-card h3 {
