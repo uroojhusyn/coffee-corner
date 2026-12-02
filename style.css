@@ -1,6 +1,6 @@
 /* ==================== GOOGLE FONTS IMPORT ==================== */
-/* Headings ke liye Playfair Display aur normal text ke liye Poppins */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap');
+/* Headings ke liye Playfair Display, normal text ke liye Poppins, aur brand logo ke liye Pacifico */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap');
 
 /* ==================== COLOR VARIABLES & RESET ==================== */
 :root {
@@ -84,13 +84,25 @@ header {
     align-items: center;
 }
 
-/* Logo ka style aur coffee emoji */
+/* Logo ka stylish cafe script font aur coffee emoji */
 .logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem;
-    font-weight: 700;
+    font-family: 'Pacifico', cursive;
+    font-size: 1.7rem;
+    font-weight: 400;
     color: var(--cream);
     text-decoration: none;
+    letter-spacing: 1px;
+    text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.04);
+}
+
+/* Brand ke "Corner" lafz ko caramel accent color dena */
+.brand-accent {
+    color: #E09F67;
 }
 
 .logo::before {
@@ -152,11 +164,15 @@ header {
     margin-bottom: 15px;
 }
 
-/* Hero ka bara white heading */
+/* Hero ka bara stylish cafe-script heading */
 .hero h1 {
-    font-size: 3.8rem;
+    font-family: 'Pacifico', cursive;
+    font-size: 4.4rem;
+    font-weight: 400;
     color: var(--white);
-    margin-bottom: 15px;
+    margin-bottom: 18px;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
 }
 
 /* Hero tagline */
