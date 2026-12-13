@@ -87,17 +87,37 @@ header {
     align-items: center;
 }
 
-/* Logo ka simple style aur coffee emoji */
+/* Logo ka aesthetic badge aur clean text */
 .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-family: 'Playfair Display', serif;
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: 700;
+    letter-spacing: 0.5px;
     color: var(--cream);
     text-decoration: none;
+    transition: opacity 0.3s ease;
 }
 
-.logo::before {
-    content: "☕ ";
+/* Minimalist coffee cup SVG badge */
+.logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(200, 129, 75, 0.18);
+    border: 1px solid rgba(200, 129, 75, 0.45);
+    color: #E09F67;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.logo:hover .logo-icon {
+    transform: rotate(-8deg) scale(1.06);
+    background: rgba(200, 129, 75, 0.3);
 }
 
 /* Navbar links ki list */
