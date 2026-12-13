@@ -64,15 +64,18 @@ section h2::after {
 }
 
 /* ==================== NAVBAR SECTION ==================== */
-/* Navbar ko screen ke upar fixed rakhna */
+/* Navbar ko screen ke upar fixed aur frosted glass effect ke saath rakhna */
 header {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    background-color: var(--dark-brown);
+    background: rgba(42, 24, 16, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 248, 240, 0.1);
     z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
 }
 
 .navbar {
@@ -108,12 +111,31 @@ header {
     color: var(--cream);
     text-decoration: none;
     font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    padding-bottom: 4px;
     transition: color 0.3s ease;
 }
 
-/* Link par mouse le jane par caramel color */
+/* Link ke neeche smooth animated line */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--caramel);
+    transition: width 0.3s ease;
+}
+
+/* Link par mouse le jane par caramel color aur underline */
 .nav-links a:hover {
     color: var(--caramel);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
 }
 
 /* Mobile menu button (desktop par chhupa rahega) */
@@ -127,10 +149,10 @@ header {
 }
 
 /* ==================== HERO SECTION ==================== */
-/* Full screen coffee background image aur warm dark overlay */
+/* Full screen coffee background image aur soft aesthetic overlay */
 .hero {
     min-height: 100vh;
-    background: linear-gradient(rgba(42, 24, 16, 0.72), rgba(62, 39, 35, 0.72)),
+    background: linear-gradient(180deg, rgba(28, 16, 11, 0.62) 0%, rgba(42, 24, 16, 0.8) 100%),
                 url('images/hero-coffee.jpg') center/cover no-repeat;
     display: flex;
     justify-content: center;
@@ -141,50 +163,55 @@ header {
 }
 
 .hero-content {
-    max-width: 700px;
+    max-width: 720px;
+    padding: 20px;
 }
 
 /* Hero emoji decoration */
 .hero-content::before {
     content: "☕";
     display: block;
-    font-size: 3.5rem;
-    margin-bottom: 15px;
+    font-size: 3.2rem;
+    margin-bottom: 12px;
 }
 
 /* Hero ka simple bara white heading */
 .hero h1 {
     font-size: 3.8rem;
     color: var(--white);
-    margin-bottom: 15px;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
 }
 
 /* Hero tagline */
 .hero p {
-    font-size: 1.2rem;
-    color: var(--cream);
-    margin-bottom: 30px;
+    font-size: 1.15rem;
+    color: rgba(255, 248, 240, 0.92);
+    margin-bottom: 32px;
+    font-weight: 400;
 }
 
-/* Reusable button style (Hero aur Contact form ke liye) */
+/* Reusable aesthetic button style (Hero aur Contact form ke liye) */
 .btn {
     display: inline-block;
-    background-color: var(--caramel);
+    background: linear-gradient(135deg, var(--caramel), #b56d38);
     color: var(--white);
-    padding: 12px 30px;
+    padding: 13px 34px;
     border: none;
-    border-radius: 30px;
+    border-radius: 50px;
     font-family: 'Poppins', sans-serif;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 600;
+    letter-spacing: 0.3px;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 8px 22px rgba(200, 129, 75, 0.32);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .btn:hover {
-    background-color: #b06d3b;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(200, 129, 75, 0.45);
 }
 
 /* ==================== MENU SECTION ==================== */
@@ -200,69 +227,81 @@ header {
     gap: 25px;
 }
 
-/* Har menu card ka rounded corner aur halka shadow */
+/* Har menu card ka soft aesthetic rounded card */
 .menu-card {
     background-color: var(--white);
-    padding: 28px 22px;
-    border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(62, 39, 35, 0.08);
-    border-top: 4px solid var(--caramel);
+    padding: 20px 20px 24px;
+    border-radius: 18px;
+    border: 1px solid rgba(200, 129, 75, 0.16);
+    box-shadow: 0 8px 24px rgba(62, 39, 35, 0.06);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow: hidden;
 }
 
 /* Hover par card thora upar uthega */
 .menu-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 10px 25px rgba(62, 39, 35, 0.15);
+    box-shadow: 0 16px 34px rgba(62, 39, 35, 0.12);
 }
 
-/* Menu card ki picture ka style */
+/* Menu card ki picture ka style aur smooth zoom */
 .menu-img {
     width: 100%;
-    height: 190px;
+    height: 200px;
     object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
     display: block;
+    transition: transform 0.4s ease;
+}
+
+.menu-card:hover .menu-img {
+    transform: scale(1.03);
 }
 
 .menu-card h3 {
-    font-size: 1.4rem;
-    margin-bottom: 10px;
+    font-size: 1.35rem;
+    margin-bottom: 8px;
 }
 
 .menu-card h3::before {
     content: "☕ ";
-    font-size: 1.1rem;
+    font-size: 1rem;
 }
 
 .menu-card p {
-    font-size: 0.95rem;
-    color: #5D4037;
+    font-size: 0.92rem;
+    color: #6D4C41;
     margin-bottom: 18px;
 }
 
-/* Price tag ka caramel highlight */
+/* Price tag ka soft aesthetic pill badge */
 .price {
-    font-weight: 600;
-    font-size: 1.1rem;
+    display: inline-block;
+    align-self: flex-start;
+    background-color: var(--soft-beige);
     color: var(--caramel);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.95rem;
 }
 
 /* ==================== ABOUT SECTION ==================== */
 .about {
-    background-color: var(--soft-beige);
+    background: linear-gradient(180deg, var(--soft-beige) 0%, var(--cream) 100%);
     text-align: center;
 }
 
 .about p {
-    max-width: 750px;
+    max-width: 720px;
     margin: 0 auto;
     font-size: 1.05rem;
-    color: var(--text-dark);
+    line-height: 1.85;
+    color: #4E342E;
 }
 
 /* ==================== CONTACT SECTION ==================== */
@@ -281,8 +320,9 @@ header {
 
 .contact-info {
     background-color: var(--soft-beige);
-    padding: 30px;
-    border-radius: 14px;
+    padding: 32px;
+    border-radius: 18px;
+    border: 1px solid rgba(200, 129, 75, 0.18);
 }
 
 .contact-info h3 {
@@ -292,14 +332,16 @@ header {
 
 .contact-info p {
     margin-bottom: 12px;
+    color: #4E342E;
 }
 
 /* Contact form styling */
 .contact-form {
     background-color: var(--white);
-    padding: 30px;
-    border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(62, 39, 35, 0.08);
+    padding: 32px;
+    border-radius: 18px;
+    border: 1px solid rgba(200, 129, 75, 0.16);
+    box-shadow: 0 8px 24px rgba(62, 39, 35, 0.06);
 }
 
 .form-group {
@@ -316,29 +358,32 @@ header {
 .form-group input,
 .form-group textarea {
     width: 100%;
-    padding: 10px 14px;
-    border: 1px solid #D7CCC8;
-    border-radius: 8px;
+    padding: 11px 15px;
+    border: 1px solid #E0D3CA;
+    border-radius: 10px;
     font-family: 'Poppins', sans-serif;
     font-size: 0.95rem;
     background-color: var(--cream);
     color: var(--text-dark);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Input par click karne par caramel border */
+/* Input par click karne par caramel border aur soft glow */
 .form-group input:focus,
 .form-group textarea:focus {
     outline: none;
     border-color: var(--caramel);
+    box-shadow: 0 0 0 3px rgba(200, 129, 75, 0.18);
 }
 
 /* ==================== FOOTER SECTION ==================== */
 .footer {
-    background-color: var(--dark-brown);
+    background-color: #2A1810;
     color: var(--cream);
     text-align: center;
-    padding: 22px 20px;
-    font-size: 0.95rem;
+    padding: 26px 20px;
+    font-size: 0.92rem;
+    border-top: 2px solid rgba(200, 129, 75, 0.35);
 }
 
 /* ==================== RESPONSIVE DESIGN (MOBILE) ==================== */
